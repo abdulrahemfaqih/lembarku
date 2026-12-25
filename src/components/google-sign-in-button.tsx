@@ -9,6 +9,7 @@ export function GoogleSignInButton() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleSignIn() {
+    if (loading) return;
     setLoading(true);
     setErrorMessage(null);
     try {
@@ -22,7 +23,7 @@ export function GoogleSignInButton() {
         const msg = result.error.message?.toLowerCase() ?? "";
         if (msg.includes("email_not_allowed") || result.error.status === 403) {
           setErrorMessage(
-            "Email Google ini belum diizinkan masuk ke Lembar. Gunakan email yang terdaftar.",
+            "Email Google ini belum diizinkan masuk ke Lembarku. Gunakan email yang terdaftar.",
           );
         } else {
           setErrorMessage("Gagal memulai login Google. Silakan coba lagi.");
@@ -41,15 +42,16 @@ export function GoogleSignInButton() {
         type="button"
         onClick={handleSignIn}
         disabled={loading}
-        className="flex h-12 w-full items-center justify-center gap-3 rounded-[10px] border border-border bg-surface px-5 text-sm font-bold text-navy shadow-[var(--shadow-control)] transition-colors duration-150 hover:border-primary hover:bg-primary-soft active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+        aria-busy={loading}
+        className="flex h-[52px] w-full items-center justify-center gap-3 rounded-[14px] bg-primary-soft px-5 text-sm font-bold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
       >
         <IconGoogle className="h-5 w-5 shrink-0" />
-        <span>{loading ? "Mengalihkan ke Google..." : "Masuk dengan Google"}</span>
+        <span>{loading ? "Menghubungkan..." : "Masuk dengan Google"}</span>
       </button>
       {errorMessage ? (
         <p
           role="alert"
-          className="mt-3 rounded-[10px] border border-wrong bg-wrong-tint px-3 py-2 text-sm font-medium text-wrong"
+          className="mt-4 rounded-[14px] bg-[#FDECEB] px-4 py-3 text-sm font-medium text-wrong"
         >
           {errorMessage}
         </p>
