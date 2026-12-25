@@ -24,6 +24,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
   const router = useRouter();
   const { pkg, attempts } = data;
   const maxScore = pkg.totalQuestions * 5;
+  const hasOngoingAttempt = attempts.some((a) => !a.finishedAt);
 
   const [starting, setStarting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -70,13 +71,13 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
     <div className="space-y-6">
       <Link
         href="/paket"
-        className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-muted transition-colors duration-150 hover:text-navy"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] text-sm font-semibold text-muted transition-colors duration-150 hover:text-navy"
       >
         <IconArrowLeft className="h-4 w-4" />
         <span>Kembali ke beranda</span>
       </Link>
 
-      <section className="rounded-2xl bg-navy p-6 text-white shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-navy p-6 text-white">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
@@ -100,11 +101,16 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
             </p>
           </div>
 
+          {/* Jika ada percobaan belum selesai, "Kerjakan ulang" menjadi sekunder agar "Lanjutkan" satu-satunya tombol utama */}
           <button
             type="button"
             onClick={handleStartNewAttempt}
             disabled={starting}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-bold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover active:translate-y-px disabled:opacity-60"
+            className={`inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[12px] px-5 text-sm font-bold transition-colors duration-150 active:translate-y-px disabled:opacity-60 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy ${
+              hasOngoingAttempt
+                ? "bg-white/15 text-white hover:bg-white/25"
+                : "bg-primary text-white hover:bg-primary-hover"
+            }`}
           >
             <IconPlus className="h-4 w-4" />
             <span>
@@ -121,7 +127,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
       {errorMessage ? (
         <div
           role="alert"
-          className="rounded-2xl border border-wrong bg-wrong-tint px-4 py-3 text-sm font-medium text-wrong"
+          className="rounded-2xl bg-[#FDECEB] px-4 py-3 text-sm font-medium text-wrong"
         >
           {errorMessage}
         </div>
@@ -136,7 +142,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
         </div>
 
         {attempts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border bg-surface px-6 py-10 text-center shadow-[var(--shadow-card)]">
+          <div className="rounded-2xl bg-surface px-6 py-10 text-center">
             <p className="text-sm text-muted">
               Paket ini belum pernah dikerjakan. Mulai percobaan pertama untuk menyimpan jawaban.
             </p>
@@ -153,7 +159,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
               return (
                 <li
                   key={attempt.id}
-                  className="rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] sm:p-5"
+                  className="rounded-2xl bg-surface p-4 sm:p-5"
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0 flex-1 space-y-2">
@@ -214,7 +220,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
                       {isOngoing ? (
                         <Link
                           href={`/kerjakan/${attempt.id}`}
-                          className="inline-flex min-h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+                          className="inline-flex min-h-10 items-center rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover"
                         >
                           Lanjutkan
                         </Link>
@@ -222,13 +228,17 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
                         <>
                           <Link
                             href={`/review/${attempt.id}`}
-                            className="inline-flex min-h-10 items-center rounded-[10px] border border-border bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft"
+                            className="inline-flex min-h-10 items-center rounded-[12px] bg-primary-soft px-3.5 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
                           >
                             {attempt.isProvisional ? "Lanjut review" : "Ubah review"}
                           </Link>
                           <Link
                             href={`/hasil/${attempt.id}`}
-                            className="inline-flex min-h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+                            className={`inline-flex min-h-10 items-center rounded-[12px] px-4 text-sm font-semibold transition-colors duration-150 ${
+                              hasOngoingAttempt
+                                ? "bg-background text-navy hover:bg-primary-soft"
+                                : "bg-primary text-white hover:bg-primary-hover"
+                            }`}
                           >
                             Hasil
                           </Link>
@@ -238,7 +248,7 @@ export function PackageDetailClient({ data }: PackageDetailClientProps) {
                       <button
                         type="button"
                         onClick={() => setDeletingAttemptId(attempt.id)}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-surface text-muted transition-colors duration-150 hover:border-wrong hover:bg-wrong-tint hover:text-wrong"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-background text-muted transition-colors duration-150 hover:bg-[#FDECEB] hover:text-wrong"
                         aria-label={`Hapus percobaan ${attemptOrder}`}
                         title="Hapus percobaan"
                       >

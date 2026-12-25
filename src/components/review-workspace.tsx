@@ -339,19 +339,19 @@ export function ReviewWorkspace({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow-card)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href={`/paket/${pkg.id}`}
             onClick={() => void flush()}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-border bg-surface text-navy transition-colors duration-150 hover:bg-primary-soft"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-primary-soft text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
             aria-label="Jeda review dan kembali ke riwayat"
           >
             <IconArrowLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="rounded-[10px] bg-navy px-2 py-0.5 text-[11px] text-white">
+              <span className="rounded-[8px] bg-navy px-2 py-0.5 text-[11px] text-white">
                 Review {pkg.category}
               </span>
               <span className="text-muted tabular-nums">Paket {pkg.number}</span>
@@ -371,7 +371,7 @@ export function ReviewWorkspace({
           <Link
             href={`/hasil/${attempt.id}`}
             onClick={() => void flush()}
-            className="hidden min-h-9 items-center rounded-[10px] bg-primary px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-primary-hover lg:inline-flex"
+            className="hidden min-h-9 items-center rounded-[10px] bg-primary px-4 text-xs font-bold text-white transition-colors duration-150 hover:bg-primary-hover lg:inline-flex"
           >
             Lihat hasil
           </Link>
@@ -379,7 +379,7 @@ export function ReviewWorkspace({
       </div>
 
       {/* Bar skor ringkas */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy px-5 py-3.5 text-sm text-white shadow-[var(--shadow-card)] tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-navy px-5 py-3.5 text-sm text-white tabular-nums">
         <div className="flex flex-wrap items-center gap-3">
           <span>
             Skor:{" "}
@@ -415,10 +415,10 @@ export function ReviewWorkspace({
                 setFilter(tab.key);
                 setGridChunkIndex(0);
               }}
-              className={`min-h-9 rounded-[10px] border px-3 text-xs font-semibold transition-colors duration-150 sm:text-sm ${
+              className={`min-h-9 rounded-[10px] px-3.5 text-xs font-semibold transition-colors duration-150 sm:text-sm ${
                 active
-                  ? "border-navy bg-navy text-white"
-                  : "border-border bg-surface text-muted hover:bg-primary-soft hover:text-navy"
+                  ? "bg-navy text-white"
+                  : "bg-surface text-muted hover:bg-primary-soft hover:text-navy"
               }`}
             >
               <span>{tab.label}</span>
@@ -429,7 +429,7 @@ export function ReviewWorkspace({
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)]">
+        <section className="overflow-hidden rounded-2xl bg-surface">
           {/* Header nomor soal besar biru muda */}
           <div className="bg-primary-soft px-5 py-5 sm:px-6">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -437,7 +437,7 @@ export function ReviewWorkspace({
                 Nomor {currentQuestion}
               </h2>
               {currentAnswer?.isDoubtful ? (
-                <span className="inline-flex items-center gap-1 rounded-[10px] border border-[#D9B11C] bg-doubt px-2.5 py-1 text-xs font-bold text-foreground">
+                <span className="inline-flex items-center gap-1 rounded-[10px] bg-doubt px-2.5 py-1 text-xs font-bold text-foreground">
                   <IconFlag className="h-3.5 w-3.5" />
                   Ragu
                 </span>
@@ -457,7 +457,7 @@ export function ReviewWorkspace({
 
           <div className="p-5 sm:p-6">
             {currentIsEmpty ? (
-              <div className="rounded-[10px] border border-dashed border-border bg-background p-5 text-center">
+              <div className="rounded-[12px] bg-background p-5 text-center">
                 <p className="text-sm font-bold text-navy">
                   Nomor ini kosong dan otomatis bernilai 0.
                 </p>
@@ -479,12 +479,12 @@ export function ReviewWorkspace({
                         type="button"
                         aria-pressed={selected}
                         onClick={() => handleSetTkpPoint(pt)}
-                        className={`flex h-14 flex-col items-center justify-center rounded-[10px] border text-base font-extrabold tabular-nums transition-colors duration-150 active:scale-[0.98] ${
+                        className={`flex h-14 flex-col items-center justify-center rounded-[12px] text-base font-extrabold tabular-nums transition-colors duration-150 active:scale-[0.98] ${
                           selected
                             ? pt === 5
-                              ? "border-correct bg-correct text-white"
-                              : "border-wrong bg-wrong text-white"
-                            : "border-border bg-surface text-navy hover:border-primary hover:bg-primary-soft"
+                              ? "bg-correct text-white"
+                              : "bg-wrong text-white"
+                            : "bg-primary-soft text-navy hover:bg-[#D6E3FF]"
                         }`}
                       >
                         <span>{pt}</span>
@@ -505,10 +505,10 @@ export function ReviewWorkspace({
                     type="button"
                     aria-pressed={currentAnswer?.isCorrect === true}
                     onClick={() => handleMarkCorrect(true)}
-                    className={`flex h-14 items-center justify-center gap-2 rounded-[10px] border text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
+                    className={`flex h-14 items-center justify-center gap-2 rounded-[12px] text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
                       currentAnswer?.isCorrect === true
-                        ? "border-correct bg-correct text-white"
-                        : "border-border bg-surface text-foreground hover:border-correct hover:bg-[#EBF7F0] hover:text-correct"
+                        ? "bg-correct text-white"
+                        : "bg-primary-soft text-navy hover:bg-[#EBF7F0] hover:text-correct"
                     }`}
                   >
                     <IconCheck className="h-5 w-5" />
@@ -518,10 +518,10 @@ export function ReviewWorkspace({
                     type="button"
                     aria-pressed={currentAnswer?.isCorrect === false}
                     onClick={() => handleMarkCorrect(false)}
-                    className={`flex h-14 items-center justify-center gap-2 rounded-[10px] border text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
+                    className={`flex h-14 items-center justify-center gap-2 rounded-[12px] text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
                       currentAnswer?.isCorrect === false
-                        ? "border-wrong bg-wrong text-white"
-                        : "border-border bg-surface text-foreground hover:border-wrong hover:bg-wrong-tint hover:text-wrong"
+                        ? "bg-wrong text-white"
+                        : "bg-primary-soft text-navy hover:bg-[#FDECEB] hover:text-wrong"
                     }`}
                   >
                     <IconX className="h-5 w-5" />
@@ -530,7 +530,7 @@ export function ReviewWorkspace({
                 </div>
 
                 {currentAnswer?.isCorrect === false ? (
-                  <div className="rounded-[10px] border border-border bg-background p-4">
+                  <div className="rounded-[12px] bg-background p-4">
                     <p className="text-xs font-semibold text-navy">
                       Huruf jawaban yang benar (opsional):
                     </p>
@@ -543,10 +543,10 @@ export function ReviewWorkspace({
                             type="button"
                             aria-pressed={chosen}
                             onClick={() => handleSetCorrectChoice(ch)}
-                            className={`h-11 min-w-11 rounded-[10px] border px-3 text-sm font-bold transition-colors duration-150 ${
+                            className={`h-11 min-w-11 rounded-[10px] px-3 text-sm font-bold transition-colors duration-150 ${
                               chosen
-                                ? "border-primary bg-primary text-white"
-                                : "border-border bg-surface text-navy hover:border-primary hover:bg-primary-soft"
+                                ? "bg-primary text-white"
+                                : "bg-surface text-navy hover:bg-primary-soft"
                             }`}
                           >
                             {ch}
@@ -559,7 +559,7 @@ export function ReviewWorkspace({
               </div>
             )}
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+            <div className="mt-7 flex items-center justify-between gap-3">
               <button
                 type="button"
                 disabled={!canGoPrev}
@@ -570,7 +570,7 @@ export function ReviewWorkspace({
                     goToQuestion(currentQuestion - 1);
                   }
                 }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-navy disabled:opacity-40"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] disabled:opacity-40"
               >
                 <IconArrowLeft className="h-4 w-4" />
                 <span>Sebelumnya</span>
@@ -586,7 +586,7 @@ export function ReviewWorkspace({
                 type="button"
                 disabled={!canGoNext}
                 onClick={() => advanceNext(currentQuestion)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-navy disabled:opacity-40"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-40"
               >
                 <span>Berikutnya</span>
                 <IconArrowRight className="h-4 w-4" />
@@ -596,7 +596,7 @@ export function ReviewWorkspace({
         </section>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-6 rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
+          <div className="sticky top-6 rounded-2xl bg-surface p-5">
             <h2 className="mb-3 text-sm font-bold text-navy">
               Daftar nomor ({filteredNumbers.length})
             </h2>
@@ -615,12 +615,12 @@ export function ReviewWorkspace({
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface px-4 py-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 bg-surface px-4 py-3 lg:hidden">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[10px] border border-border bg-primary-soft px-3 text-sm font-bold text-navy tabular-nums transition-colors duration-150 active:scale-[0.98]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[12px] bg-primary-soft px-3 text-sm font-bold text-navy tabular-nums transition-colors duration-150 hover:bg-[#D6E3FF] active:scale-[0.98]"
           >
             <IconGrid className="h-4 w-4 text-primary" />
             <span>
@@ -630,7 +630,7 @@ export function ReviewWorkspace({
           <Link
             href={`/hasil/${attempt.id}`}
             onClick={() => void flush()}
-            className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:scale-[0.98]"
+            className="inline-flex min-h-12 items-center justify-center rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:scale-[0.98]"
           >
             Hasil
           </Link>

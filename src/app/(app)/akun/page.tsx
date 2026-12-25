@@ -22,17 +22,17 @@ export default async function AkunPage() {
         </p>
       </div>
 
-      <section className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-surface p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">
           Masuk sebagai
         </p>
         <p className="mt-1 text-lg font-bold text-navy">{session.name}</p>
         <p className="text-sm text-muted">{session.email}</p>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             href="/cadangan"
-            className="inline-flex min-h-11 items-center rounded-[10px] bg-primary px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+            className="inline-flex min-h-11 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
           >
             Cadangan JSON
           </Link>

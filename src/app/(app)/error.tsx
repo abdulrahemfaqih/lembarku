@@ -10,8 +10,8 @@ export default function AppError({
   reset: () => void;
 }) {
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface p-6 text-center shadow-[var(--shadow-card)]">
-      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[10px] bg-wrong-tint text-wrong">
+    <div className="mx-auto max-w-md rounded-2xl bg-surface p-6 text-center">
+      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[12px] bg-wrong-tint text-wrong">
         <IconAlertCircle className="h-5 w-5" />
       </div>
       <h1 className="mt-4 text-base font-bold text-navy">Halaman gagal dimuat</h1>
@@ -22,13 +22,13 @@ export default function AppError({
         <button
           type="button"
           onClick={reset}
-          className="min-h-10 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+          className="min-h-10 rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
         >
           Coba lagi
         </button>
         <Link
           href="/paket"
-          className="inline-flex min-h-10 items-center rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft"
+          className="inline-flex min-h-10 items-center rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
         >
           Ke beranda
         </Link>

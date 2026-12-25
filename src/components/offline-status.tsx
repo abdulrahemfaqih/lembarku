@@ -16,7 +16,7 @@ export function OfflineRetryButton() {
       type="button"
       onClick={handleRetry}
       disabled={checking}
-      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-bold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover disabled:opacity-60"
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-60"
     >
       <IconRefresh className="h-4 w-4" />
       <span>{checking ? "Memeriksa..." : "Coba lagi"}</span>
@@ -54,7 +54,7 @@ export function OfflineNoticeBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="mb-4 flex items-center gap-2.5 rounded-[10px] border border-[#D9B11C] bg-doubt px-4 py-2.5 text-xs font-semibold text-foreground sm:text-sm"
+      className="mb-4 flex items-center gap-2.5 rounded-[12px] bg-doubt px-4 py-2.5 text-xs font-semibold text-foreground sm:text-sm"
     >
       <IconCloudOff className="h-4 w-4 shrink-0" />
       <span>

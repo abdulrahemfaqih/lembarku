@@ -32,7 +32,7 @@ export function AccountSignOutButton() {
       type="button"
       onClick={handleSignOut}
       disabled={loading}
-      className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-wrong hover:bg-wrong-tint hover:text-wrong disabled:opacity-60"
+      className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#FDECEB] hover:text-wrong disabled:opacity-60"
     >
       <IconLogout className="h-4 w-4" />
       <span>{loading ? "Keluar..." : "Keluar"}</span>

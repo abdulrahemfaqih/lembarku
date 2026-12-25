@@ -54,7 +54,7 @@ export function ConfirmDialog({
         if (e.target === e.currentTarget && !loading) onCancel();
       }}
     >
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-surface p-6 shadow-sm">
+      <div className="w-full max-w-sm rounded-2xl bg-surface p-6">
         <h2 id="confirm-dialog-title" className="text-base font-bold text-navy">
           {title}
         </h2>
@@ -67,7 +67,7 @@ export function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onCancel}
-            className="min-h-10 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft disabled:opacity-50"
+            className="min-h-10 rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -75,7 +75,7 @@ export function ConfirmDialog({
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            className={`min-h-10 rounded-[10px] px-4 text-sm font-semibold text-white transition-colors duration-150 disabled:opacity-50 ${
+            className={`min-h-10 rounded-[12px] px-4 text-sm font-semibold text-white transition-colors duration-150 disabled:opacity-50 ${
               destructive
                 ? "bg-wrong hover:bg-[#A62B25]"
                 : "bg-primary hover:bg-primary-hover"

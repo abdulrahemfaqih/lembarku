@@ -94,7 +94,7 @@ export function BackupClient({ counts }: BackupClientProps) {
         </p>
       </div>
 
-      <section className="rounded-2xl bg-navy p-6 text-white shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-navy p-6 text-white">
         <h2 className="text-base font-bold text-white">Ekspor data</h2>
         <p className="mt-1 text-sm text-white/80 tabular-nums">
           Saat ini tersimpan {counts.packages} paket, {counts.attempts} percobaan, dan{" "}
@@ -104,7 +104,7 @@ export function BackupClient({ counts }: BackupClientProps) {
           <a
             href="/api/backup/export"
             download
-            className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-bold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
           >
             <IconDownload className="h-4 w-4" />
             <span>Unduh cadangan JSON</span>
@@ -112,7 +112,7 @@ export function BackupClient({ counts }: BackupClientProps) {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-surface p-6">
         <h2 className="text-base font-bold text-navy">Impor data</h2>
         <p className="mt-1 text-sm text-muted">
           Pilih file JSON hasil ekspor Lembar. Data yang ada akan digabung dengan aman berdasarkan waktu perubahan terbaru.
@@ -121,7 +121,7 @@ export function BackupClient({ counts }: BackupClientProps) {
         <div className="mt-5">
           <label
             htmlFor="backup-file-input"
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-primary bg-primary-soft px-4 text-sm font-bold text-primary transition-colors duration-150 hover:bg-primary hover:text-white"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[12px] bg-primary-soft px-4 text-sm font-bold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] focus-within:ring-[3px] focus-within:ring-primary"
           >
             <IconUpload className="h-4 w-4" />
             <span>Pilih file JSON</span>
@@ -139,14 +139,14 @@ export function BackupClient({ counts }: BackupClientProps) {
         {parseError ? (
           <p
             role="alert"
-            className="mt-4 rounded-[10px] border border-wrong bg-wrong-tint px-3.5 py-2.5 text-sm font-medium text-wrong"
+            className="mt-4 rounded-[12px] bg-[#FDECEB] px-3.5 py-2.5 text-sm font-medium text-wrong"
           >
             {parseError}
           </p>
         ) : null}
 
         {preview ? (
-          <div className="mt-4 space-y-3 rounded-[10px] border border-border bg-primary-soft p-4">
+          <div className="mt-4 space-y-3 rounded-[12px] bg-primary-soft p-4">
             <p className="text-sm font-bold text-navy">
               Pratinjau: {preview.filename}
             </p>
@@ -159,7 +159,7 @@ export function BackupClient({ counts }: BackupClientProps) {
                 type="button"
                 disabled={importing}
                 onClick={handleImport}
-                className="min-h-10 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-60"
+                className="min-h-10 rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-60"
               >
                 {importing ? "Mengimpor..." : "Mulai impor"}
               </button>
@@ -170,7 +170,7 @@ export function BackupClient({ counts }: BackupClientProps) {
                   setPreview(null);
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="min-h-10 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-background"
+                className="min-h-10 rounded-[12px] bg-surface px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-background"
               >
                 Batal
               </button>
@@ -181,7 +181,7 @@ export function BackupClient({ counts }: BackupClientProps) {
         {importResult ? (
           <div
             role="status"
-            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[#BBDFC8] bg-[#EBF7F0] px-4 py-3 text-sm font-medium text-correct"
+            className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-[#EBF7F0] px-4 py-3 text-sm font-medium text-correct"
           >
             <span className="inline-flex items-center gap-2 tabular-nums">
               <IconCheckCircle className="h-4 w-4 shrink-0" />

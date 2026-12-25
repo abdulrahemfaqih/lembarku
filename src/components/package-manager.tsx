@@ -43,7 +43,7 @@ const DEFAULT_FORM: PackageFormState = {
 const CATEGORY_BADGE_CLASS: Record<Category, string> = {
   TWK: "bg-navy text-white",
   TIU: "bg-primary text-white",
-  TKP: "bg-primary-soft text-navy border border-[#B9CEFA]",
+  TKP: "bg-primary-soft text-navy",
 };
 
 interface PackageManagerProps {
@@ -206,7 +206,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
           onClick={() =>
             openCreateModal(filterCategory === "SEMUA" ? "TWK" : filterCategory)
           }
-          className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+          className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
         >
           <IconPlus className="h-4 w-4" />
           <span>Tambah paket</span>
@@ -214,7 +214,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
       </div>
 
       {/* Panel biru utama: Lanjutkan */}
-      <section className="rounded-2xl bg-primary p-5 text-white shadow-[var(--shadow-card)] sm:p-6">
+      <section className="rounded-2xl bg-primary p-5 text-white sm:p-6">
         {continueItem ? (
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0 flex-1 space-y-3">
@@ -273,7 +273,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                     ? `/kerjakan/${continueItem.attemptId}`
                     : `/review/${continueItem.attemptId}`
                 }
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-surface px-6 text-sm font-bold text-primary shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-soft active:translate-y-px sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-surface px-6 text-sm font-bold text-primary transition-colors duration-150 hover:bg-primary-soft active:translate-y-px sm:w-auto"
               >
                 <span>
                   {continueItem.mode === "practice" ? "Lanjutkan" : "Mulai review"}
@@ -301,7 +301,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
               <button
                 type="button"
                 onClick={() => openCreateModal("TWK")}
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-surface px-5 text-sm font-bold text-primary transition-colors duration-150 hover:bg-primary-soft"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[12px] bg-surface px-5 text-sm font-bold text-primary transition-colors duration-150 hover:bg-primary-soft"
               >
                 <IconPlus className="h-4 w-4" />
                 <span>Buat paket pertama</span>
@@ -311,13 +311,13 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
         )}
       </section>
 
-      {/* Ringkasan satu baris dari data asli (bukan kartu kembar) */}
+      {/* Ringkasan satu baris tanpa border */}
       <section
         aria-label="Ringkasan latihan"
-        className="rounded-2xl border border-border bg-surface px-5 py-4 shadow-[var(--shadow-card)] sm:px-6"
+        className="rounded-2xl bg-surface px-5 py-5 sm:px-6"
       >
-        <dl className="flex flex-col divide-y divide-border sm:flex-row sm:items-baseline sm:justify-between sm:divide-x sm:divide-y-0">
-          <div className="pb-3 sm:flex-1 sm:pb-0 sm:pr-6">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+          <div className="rounded-[12px] bg-primary-soft px-4 py-3 sm:bg-transparent sm:p-0">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
               Soal dikerjakan
             </dt>
@@ -325,7 +325,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
               {stats.totalAnsweredQuestions}
             </dd>
           </div>
-          <div className="py-3 sm:flex-1 sm:px-6 sm:py-0">
+          <div className="rounded-[12px] bg-background px-4 py-3 sm:bg-transparent sm:p-0">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
               Paket selesai
             </dt>
@@ -333,7 +333,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
               {stats.completedPackages}
             </dd>
           </div>
-          <div className="pt-3 sm:flex-1 sm:pl-6 sm:pt-0">
+          <div className="rounded-[12px] bg-background px-4 py-3 sm:bg-transparent sm:p-0">
             <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
               Rata-rata skor
             </dt>
@@ -347,13 +347,13 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
       {bannerError ? (
         <div
           role="alert"
-          className="rounded-2xl border border-wrong bg-wrong-tint px-4 py-3 text-sm font-medium text-wrong"
+          className="rounded-2xl bg-[#FDECEB] px-4 py-3 text-sm font-medium text-wrong"
         >
           {bannerError}
         </div>
       ) : null}
 
-      {/* Filter kategori */}
+      {/* Filter kategori tanpa border */}
       <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter kategori">
         {(["SEMUA", ...CATEGORIES] as const).map((cat) => {
           const active = filterCategory === cat;
@@ -369,10 +369,10 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
               role="tab"
               aria-selected={active}
               onClick={() => setFilterCategory(cat)}
-              className={`min-h-10 rounded-[10px] border px-3.5 text-sm font-semibold transition-colors duration-150 ${
+              className={`min-h-10 rounded-[12px] px-4 text-sm font-semibold transition-colors duration-150 ${
                 active
-                  ? "border-navy bg-navy text-white"
-                  : "border-border bg-surface text-muted hover:border-primary/40 hover:bg-primary-soft hover:text-navy"
+                  ? "bg-navy text-white"
+                  : "bg-surface text-muted hover:bg-primary-soft hover:text-navy"
               }`}
             >
               <span>{label}</span>
@@ -384,7 +384,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
 
       {/* Daftar paket dikelompokkan per kategori */}
       {groupedPackages.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center shadow-[var(--shadow-card)]">
+        <div className="rounded-2xl bg-surface px-6 py-12 text-center">
           <p className="text-sm font-bold text-navy">
             {initialPackages.length === 0
               ? "Belum ada paket soal."
@@ -398,7 +398,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
             onClick={() =>
               openCreateModal(filterCategory === "SEMUA" ? "TWK" : filterCategory)
             }
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-primary bg-primary-soft px-4 text-sm font-semibold text-primary transition-colors duration-150 hover:bg-primary hover:text-white"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-primary-soft px-4 text-sm font-bold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
           >
             <IconPlus className="h-4 w-4" />
             <span>Buat paket baru</span>
@@ -440,13 +440,13 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                   return (
                     <li
                       key={pkg.id}
-                      className="rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-colors duration-150 hover:border-[#B9CEFA] sm:p-5"
+                      className="rounded-2xl bg-surface p-4 transition-colors duration-150 hover:bg-[#FAFBFD] sm:p-5"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0 flex-1 space-y-2.5">
                           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                             <span
-                              className={`inline-flex items-center rounded-[10px] px-2 py-0.5 ${CATEGORY_BADGE_CLASS[pkg.category]}`}
+                              className={`inline-flex items-center rounded-[8px] px-2 py-0.5 ${CATEGORY_BADGE_CLASS[pkg.category]}`}
                             >
                               {pkg.category}
                             </span>
@@ -464,7 +464,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                           <div>
                             <Link
                               href={`/paket/${pkg.id}`}
-                              className="block text-base font-bold text-navy transition-colors duration-150 hover:text-primary hover:underline"
+                              className="block rounded-md text-base font-bold text-navy transition-colors duration-150 hover:text-primary hover:underline"
                             >
                               {pkg.topic}
                             </Link>
@@ -482,7 +482,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                                       {latest.score ?? 0}/{maxScore}
                                     </strong>
                                     {needsReview ? (
-                                      <span className="ml-1.5 rounded-[10px] bg-doubt px-2 py-0.5 text-[11px] font-bold text-foreground">
+                                      <span className="ml-1.5 rounded-[8px] bg-doubt px-2 py-0.5 text-[11px] font-bold text-foreground">
                                         skor sementara
                                       </span>
                                     ) : null}
@@ -494,7 +494,6 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                             </p>
                           </div>
 
-                          {/* Bar progres */}
                           <div className="flex max-w-sm items-center gap-3">
                             <div
                               className="h-2 flex-1 overflow-hidden rounded-full bg-primary-soft"
@@ -523,14 +522,14 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                           {isOngoing && latest ? (
                             <Link
                               href={`/kerjakan/${latest.id}`}
-                              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+                              className="inline-flex min-h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
                             >
                               Lanjutkan
                             </Link>
                           ) : needsReview && latest ? (
                             <Link
                               href={`/review/${latest.id}`}
-                              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+                              className="inline-flex min-h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
                             >
                               Review
                             </Link>
@@ -539,7 +538,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                               type="button"
                               disabled={startingId === pkg.id}
                               onClick={() => handleStartNew(pkg.id)}
-                              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px disabled:opacity-60"
+                              className="inline-flex min-h-10 items-center justify-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px disabled:opacity-60"
                             >
                               {startingId === pkg.id ? "Menyiapkan..." : "Mulai"}
                             </button>
@@ -547,7 +546,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
 
                           <Link
                             href={`/paket/${pkg.id}`}
-                            className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-border bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-navy"
+                            className="inline-flex min-h-10 items-center justify-center rounded-[12px] bg-primary-soft px-3.5 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
                           >
                             Riwayat
                           </Link>
@@ -555,7 +554,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                           <button
                             type="button"
                             onClick={() => openEditModal(pkg)}
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-surface text-muted transition-colors duration-150 hover:bg-primary-soft hover:text-primary"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-background text-muted transition-colors duration-150 hover:bg-primary-soft hover:text-primary"
                             aria-label={`Ubah paket ${pkg.topic} nomor ${pkg.number}`}
                             title="Ubah paket"
                           >
@@ -565,7 +564,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                           <button
                             type="button"
                             onClick={() => setDeletingPkg(pkg)}
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-surface text-muted transition-colors duration-150 hover:border-wrong hover:bg-wrong-tint hover:text-wrong"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] bg-background text-muted transition-colors duration-150 hover:bg-[#FDECEB] hover:text-wrong"
                             aria-label={`Hapus paket ${pkg.topic} nomor ${pkg.number}`}
                             title="Hapus paket"
                           >
@@ -582,7 +581,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
         </div>
       )}
 
-      {/* Modal tambah/ubah paket */}
+      {/* Modal tambah/ubah paket tanpa border */}
       {modalOpen ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4"
@@ -593,7 +592,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
             if (e.target === e.currentTarget) closeModal();
           }}
         >
-          <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">
+          <div className="w-full max-w-md rounded-2xl bg-surface p-6">
             <h2 id="package-form-title" className="text-lg font-bold text-navy">
               {editingPkg ? "Ubah paket soal" : "Tambah paket soal"}
             </h2>
@@ -610,10 +609,10 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                         key={cat}
                         type="button"
                         onClick={() => setForm((prev) => ({ ...prev, category: cat }))}
-                        className={`min-h-11 rounded-[10px] border text-sm font-bold transition-colors duration-150 ${
+                        className={`min-h-11 rounded-[12px] text-sm font-bold transition-colors duration-150 ${
                           selected
-                            ? "border-primary bg-primary text-white"
-                            : "border-border bg-surface text-foreground hover:bg-primary-soft"
+                            ? "bg-primary text-white"
+                            : "bg-primary-soft text-navy hover:bg-[#D6E3FF]"
                         }`}
                         aria-pressed={selected}
                       >
@@ -641,7 +640,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                     setForm((prev) => ({ ...prev, topic: e.target.value }))
                   }
                   placeholder="Contoh: Verbal, Penalaran, Pancasila"
-                  className="mt-1.5 h-11 w-full rounded-[10px] border border-border bg-surface px-3 text-sm text-foreground placeholder:text-muted/70 focus:border-primary"
+                  className="mt-1.5 h-11 w-full rounded-[12px] bg-background px-3.5 text-sm text-foreground placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 />
               </div>
 
@@ -663,7 +662,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, number: e.target.value }))
                     }
-                    className="mt-1.5 h-11 w-full rounded-[10px] border border-border bg-surface px-3 text-sm tabular-nums text-foreground focus:border-primary"
+                    className="mt-1.5 h-11 w-full rounded-[12px] bg-background px-3.5 text-sm tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                 </div>
                 <div>
@@ -683,7 +682,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, totalQuestions: e.target.value }))
                     }
-                    className="mt-1.5 h-11 w-full rounded-[10px] border border-border bg-surface px-3 text-sm tabular-nums text-foreground focus:border-primary"
+                    className="mt-1.5 h-11 w-full rounded-[12px] bg-background px-3.5 text-sm tabular-nums text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   />
                   <p className="mt-1 text-xs text-muted">Rentang 1 sampai 500.</p>
                 </div>
@@ -692,7 +691,7 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
               {formError ? (
                 <p
                   role="alert"
-                  className="rounded-[10px] border border-wrong bg-wrong-tint px-3 py-2 text-sm font-medium text-wrong"
+                  className="rounded-[12px] bg-[#FDECEB] px-3.5 py-2.5 text-sm font-medium text-wrong"
                 >
                   {formError}
                 </p>
@@ -703,14 +702,14 @@ export function PackageManager({ dashboard }: PackageManagerProps) {
                   type="button"
                   disabled={submitting}
                   onClick={closeModal}
-                  className="min-h-10 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft disabled:opacity-50"
+                  className="min-h-10 rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] disabled:opacity-50"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-10 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-50"
+                  className="min-h-10 rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover disabled:opacity-50"
                 >
                   {submitting
                     ? "Menyimpan..."

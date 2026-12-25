@@ -250,15 +250,15 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
 
   return (
     <div className="space-y-4">
-      {/* Bar info paket & status simpan */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-[var(--shadow-card)]">
+      {/* Bar info paket & status simpan tanpa border */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href={`/paket/${pkg.id}`}
             onClick={() => {
               void flush();
             }}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-border bg-surface text-navy transition-colors duration-150 hover:bg-primary-soft"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-primary-soft text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
             aria-label="Kembali ke riwayat paket"
             title="Simpan dan keluar"
           >
@@ -266,7 +266,7 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="rounded-[10px] bg-navy px-2 py-0.5 text-[11px] text-white">
+              <span className="rounded-[8px] bg-navy px-2 py-0.5 text-[11px] text-white">
                 {pkg.category}
               </span>
               <span className="text-muted tabular-nums">Paket {pkg.number}</span>
@@ -286,7 +286,7 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
           <button
             type="button"
             onClick={() => setFinishOpen(true)}
-            className="hidden min-h-9 items-center gap-1.5 rounded-[10px] bg-primary px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px lg:inline-flex"
+            className="hidden min-h-9 items-center gap-1.5 rounded-[10px] bg-primary-soft px-4 text-xs font-bold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] lg:inline-flex"
           >
             <IconCheck className="h-3.5 w-3.5" />
             <span>Selesai</span>
@@ -297,60 +297,55 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
       {finishError ? (
         <div
           role="alert"
-          className="rounded-2xl border border-wrong bg-wrong-tint px-4 py-3 text-sm font-medium text-wrong"
+          className="rounded-2xl bg-[#FDECEB] px-4 py-3 text-sm font-medium text-wrong"
         >
           {finishError}
         </div>
       ) : null}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)]">
-          {/* Area nomor soal besar berlatar biru muda */}
-          <div className="bg-primary-soft px-5 py-5 sm:px-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted tabular-nums">
-                  Terisi {filledCount} dari {totalQuestions} soal ({progressPercent}%)
-                </p>
-                <h2 className="mt-1 text-4xl font-extrabold tracking-tight text-navy tabular-nums sm:text-5xl">
-                  Nomor {currentQuestion}
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleToggleDoubtful}
-                aria-pressed={Boolean(currentAnswer?.isDoubtful)}
-                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[10px] border px-4 text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
-                  currentAnswer?.isDoubtful
-                    ? "border-[#D9B11C] bg-doubt text-foreground"
-                    : "border-[#B9CEFA] bg-surface text-navy hover:border-primary hover:bg-white"
-                }`}
-              >
-                <IconFlag className="h-4 w-4" />
-                <span>Ragu</span>
-              </button>
-            </div>
-
+        <section className="overflow-hidden rounded-2xl bg-surface">
+          {/* Area nomor soal besar berlatar biru muda: cukup progress bar tanpa teks Terisi */}
+          <div className="bg-primary-soft px-5 py-6 sm:px-6">
             <div
-              className="mt-4 h-2 w-full overflow-hidden rounded-full bg-surface"
+              className="mb-4 h-2 w-full overflow-hidden rounded-full bg-surface"
               role="progressbar"
               aria-valuenow={progressPercent}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label="Progres pengerjaan"
+              aria-label={`Progres pengerjaan ${progressPercent}%`}
             >
               <div
                 className="h-full rounded-full bg-primary transition-all duration-150"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
+
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-4xl font-extrabold tracking-tight text-navy tabular-nums sm:text-5xl">
+                Nomor {currentQuestion}
+              </h2>
+
+              <button
+                type="button"
+                onClick={handleToggleDoubtful}
+                aria-pressed={Boolean(currentAnswer?.isDoubtful)}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[12px] px-4 text-sm font-bold transition-colors duration-150 active:scale-[0.98] ${
+                  currentAnswer?.isDoubtful
+                    ? "bg-doubt text-foreground"
+                    : "bg-surface text-navy hover:bg-[#D6E3FF]"
+                }`}
+              >
+                <IconFlag className="h-4 w-4" />
+                <span>Ragu</span>
+              </button>
+            </div>
           </div>
 
-          {/* Pilihan A sampai E: tinggi 56px */}
+          {/* Lima kotak A sampai E berjejer sama lebar, tinggi 72px, tanpa teks "Pilih jawaban" */}
           <div className="p-5 sm:p-6">
             <div
-              className="space-y-3"
+              className="grid grid-cols-5 gap-2.5 sm:gap-3"
               role="radiogroup"
               aria-label={`Pilihan jawaban nomor ${currentQuestion}`}
             >
@@ -362,41 +357,30 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
                     type="button"
                     role="radio"
                     aria-checked={selected}
-                    onClick={() => handleSelectChoice(choice)}
-                    className={`flex h-14 w-full items-center justify-between rounded-[10px] border px-4 text-left transition-all duration-150 active:scale-[0.99] ${
+                    aria-label={
                       selected
-                        ? "border-primary bg-primary text-white shadow-[var(--shadow-control)] hover:bg-primary-hover"
-                        : "border-border bg-surface text-foreground hover:border-primary hover:bg-primary-soft"
+                        ? `Pilihan ${choice} terpilih, ketuk lagi untuk batal`
+                        : `Pilihan ${choice}`
+                    }
+                    onClick={() => handleSelectChoice(choice)}
+                    className={`flex h-[72px] w-full items-center justify-center rounded-[14px] text-xl font-extrabold transition-colors duration-150 active:scale-[0.97] sm:text-2xl ${
+                      selected
+                        ? "bg-primary text-white hover:bg-primary-hover"
+                        : "bg-primary-soft text-navy hover:bg-[#D6E3FF]"
                     }`}
                   >
-                    <span className="flex items-center gap-3.5">
-                      <span
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-[10px] border text-sm font-extrabold ${
-                          selected
-                            ? "border-white/30 bg-white/15 text-white"
-                            : "border-border bg-background text-navy"
-                        }`}
-                      >
-                        {choice}
-                      </span>
-                      <span className="text-sm font-semibold">
-                        {selected
-                          ? `Dipilih (${choice}) - ketuk lagi untuk batal`
-                          : `Pilih jawaban ${choice}`}
-                      </span>
-                    </span>
-                    {selected ? <IconCheck className="h-5 w-5 shrink-0" /> : null}
+                    {choice}
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+            <div className="mt-7 flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => goToQuestion(currentQuestion - 1)}
                 disabled={currentQuestion <= 1}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-navy disabled:opacity-40"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF] disabled:opacity-40"
               >
                 <IconArrowLeft className="h-4 w-4" />
                 <span>Sebelumnya</span>
@@ -410,7 +394,7 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
                 type="button"
                 onClick={() => goToQuestion(currentQuestion + 1)}
                 disabled={currentQuestion >= totalQuestions}
-                className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-navy disabled:opacity-40"
+                className="inline-flex min-h-12 items-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:scale-[0.98] disabled:opacity-40"
               >
                 <span>Berikutnya</span>
                 <IconArrowRight className="h-4 w-4" />
@@ -420,7 +404,7 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
         </section>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-6 rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
+          <div className="sticky top-6 rounded-2xl bg-surface p-5">
             <h2 className="mb-3 text-sm font-bold text-navy">Daftar nomor soal</h2>
             <AnswerGrid
               totalQuestions={totalQuestions}
@@ -436,13 +420,13 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
         </aside>
       </div>
 
-      {/* Bar bawah khusus HP */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface px-4 py-3 lg:hidden">
+      {/* Bar bawah khusus HP tanpa border */}
+      <div className="fixed inset-x-0 bottom-0 z-30 bg-surface px-4 py-3 lg:hidden">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[10px] border border-border bg-primary-soft px-3 text-sm font-bold text-navy tabular-nums transition-colors duration-150 active:scale-[0.98]"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[12px] bg-primary-soft px-3 text-sm font-bold text-navy tabular-nums transition-colors duration-150 hover:bg-[#D6E3FF] active:scale-[0.98]"
           >
             <IconGrid className="h-4 w-4 text-primary" />
             <span>
@@ -452,7 +436,7 @@ export function PracticeWorkspace({ userId, data }: PracticeWorkspaceProps) {
           <button
             type="button"
             onClick={() => setFinishOpen(true)}
-            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:scale-[0.98]"
+            className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[12px] bg-navy px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary active:scale-[0.98]"
           >
             <IconCheck className="h-4 w-4" />
             <span>Selesai</span>

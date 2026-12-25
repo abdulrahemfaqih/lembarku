@@ -13,7 +13,7 @@ export function SyncIndicator({ status, pendingCount = 0, onRetry }: SyncIndicat
   if (status === "saving") {
     return (
       <span
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] border border-border bg-primary-soft px-2.5 text-xs font-semibold text-navy"
+        className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] bg-primary-soft px-2.5 text-xs font-semibold text-navy"
         role="status"
         aria-live="polite"
       >
@@ -28,7 +28,7 @@ export function SyncIndicator({ status, pendingCount = 0, onRetry }: SyncIndicat
       <button
         type="button"
         onClick={onRetry}
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] border border-wrong bg-[#FDECEB] px-2.5 text-xs font-semibold text-wrong transition-colors duration-150 hover:bg-[#FADBD9]"
+        className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] bg-[#FDECEB] px-2.5 text-xs font-semibold text-wrong transition-colors duration-150 hover:bg-[#FADBD9]"
         title="Ketuk untuk mencoba sinkronisasi ulang"
       >
         <IconCloudOff className="h-3.5 w-3.5 shrink-0" />
@@ -44,7 +44,7 @@ export function SyncIndicator({ status, pendingCount = 0, onRetry }: SyncIndicat
 
   return (
     <span
-      className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] border border-[#BBDFC8] bg-[#EBF7F0] px-2.5 text-xs font-semibold text-correct"
+      className="inline-flex min-h-8 items-center gap-1.5 rounded-[10px] bg-[#EBF7F0] px-2.5 text-xs font-semibold text-correct"
       role="status"
       aria-live="polite"
     >

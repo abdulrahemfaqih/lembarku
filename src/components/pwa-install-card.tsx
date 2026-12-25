@@ -50,7 +50,7 @@ export function PwaInstallCard() {
   }
 
   return (
-    <section className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+    <section className="rounded-2xl bg-surface p-6">
       <h2 className="text-base font-bold text-navy">Aplikasi di perangkat</h2>
       {installed ? (
         <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-correct">
@@ -65,7 +65,7 @@ export function PwaInstallCard() {
           <button
             type="button"
             onClick={handleInstall}
-            className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-bold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[12px] bg-primary px-5 text-sm font-bold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
           >
             <IconDownload className="h-4 w-4" />
             <span>Pasang aplikasi</span>

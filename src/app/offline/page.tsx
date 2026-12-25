@@ -14,18 +14,18 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
-      <section className="w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-surface shadow-[var(--shadow-card)]">
+      <section className="w-full max-w-sm overflow-hidden rounded-2xl bg-surface">
         <div className="bg-navy px-8 py-7 text-center">
           <div className="mx-auto flex justify-center">
             <LogoMark className="h-12 w-12" />
           </div>
           <p className="mt-3 text-lg font-extrabold tracking-tight text-white">
-            Lembar
+            Lembarku
           </p>
         </div>
 
         <div className="p-7 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[10px] bg-primary-soft text-primary">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] bg-primary-soft text-primary">
             <IconCloudOff className="h-6 w-6" />
           </div>
           <h1 className="mt-4 text-lg font-bold text-navy">
@@ -35,11 +35,11 @@ export default function OfflinePage() {
             Halaman ini belum tersimpan di perangkat. Jawaban yang sudah kamu pilih tetap aman di IndexedDB dan akan disinkronkan saat online.
           </p>
 
-          <div className="mt-6 flex flex-col gap-2">
+          <div className="mt-6 flex flex-col gap-2.5">
             <OfflineRetryButton />
             <Link
               href="/paket"
-              className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-border bg-surface px-4 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft"
+              className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-primary-soft px-4 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
             >
               Coba buka beranda
             </Link>

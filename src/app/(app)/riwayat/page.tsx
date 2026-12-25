@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const CATEGORY_BADGE_CLASS: Record<Category, string> = {
   TWK: "bg-navy text-white",
   TIU: "bg-primary text-white",
-  TKP: "bg-primary-soft text-navy border border-[#B9CEFA]",
+  TKP: "bg-primary-soft text-navy",
 };
 
 export default async function RiwayatPage() {
@@ -31,7 +31,7 @@ export default async function RiwayatPage() {
       </div>
 
       {attempts.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center shadow-[var(--shadow-card)]">
+        <div className="rounded-2xl bg-surface px-6 py-12 text-center">
           <p className="text-sm font-bold text-navy">
             Belum ada riwayat pengerjaan.
           </p>
@@ -40,7 +40,7 @@ export default async function RiwayatPage() {
           </p>
           <Link
             href="/paket"
-            className="mt-5 inline-flex min-h-11 items-center rounded-[10px] bg-primary px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+            className="mt-5 inline-flex min-h-11 items-center rounded-[12px] bg-primary px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
           >
             Buka beranda
           </Link>
@@ -58,27 +58,27 @@ export default async function RiwayatPage() {
             return (
               <li
                 key={item.id}
-                className="rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-colors duration-150 hover:border-[#B9CEFA] sm:p-5"
+                className="rounded-2xl bg-surface p-4 transition-colors duration-150 hover:bg-[#FAFBFD] sm:p-5"
               >
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                       <span
-                        className={`rounded-[10px] px-2.5 py-0.5 ${CATEGORY_BADGE_CLASS[item.category]}`}
+                        className={`rounded-[8px] px-2.5 py-0.5 ${CATEGORY_BADGE_CLASS[item.category]}`}
                       >
                         {item.category}
                       </span>
                       <span className="text-muted tabular-nums">Paket {item.number}</span>
                       {isOngoing ? (
-                        <span className="rounded-[10px] bg-primary-soft px-2.5 py-0.5 text-primary">
+                        <span className="rounded-[8px] bg-primary-soft px-2.5 py-0.5 text-primary">
                           Berlangsung
                         </span>
                       ) : isProvisional ? (
-                        <span className="rounded-[10px] bg-doubt px-2.5 py-0.5 text-foreground">
+                        <span className="rounded-[8px] bg-doubt px-2.5 py-0.5 text-foreground">
                           skor sementara
                         </span>
                       ) : (
-                        <span className="rounded-[10px] bg-[#EBF7F0] px-2.5 py-0.5 text-correct">
+                        <span className="rounded-[8px] bg-[#EBF7F0] px-2.5 py-0.5 text-correct">
                           Selesai
                         </span>
                       )}
@@ -87,7 +87,7 @@ export default async function RiwayatPage() {
                     <div>
                       <Link
                         href={`/paket/${item.packageId}`}
-                        className="text-base font-bold text-navy hover:text-primary hover:underline"
+                        className="rounded-md text-base font-bold text-navy hover:text-primary hover:underline"
                       >
                         {item.topic}
                       </Link>
@@ -120,7 +120,7 @@ export default async function RiwayatPage() {
                     {isOngoing ? (
                       <Link
                         href={`/kerjakan/${item.id}`}
-                        className="inline-flex min-h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+                        className="inline-flex min-h-10 items-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
                       >
                         Lanjutkan
                       </Link>
@@ -129,14 +129,14 @@ export default async function RiwayatPage() {
                         {isProvisional ? (
                           <Link
                             href={`/review/${item.id}`}
-                            className="inline-flex min-h-10 items-center rounded-[10px] border border-border bg-surface px-3.5 text-sm font-semibold text-foreground transition-colors duration-150 hover:bg-primary-soft"
+                            className="inline-flex min-h-10 items-center rounded-[12px] bg-primary-soft px-3.5 text-sm font-semibold text-navy transition-colors duration-150 hover:bg-[#D6E3FF]"
                           >
                             Review
                           </Link>
                         ) : null}
                         <Link
                           href={`/hasil/${item.id}`}
-                          className="inline-flex min-h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
+                          className="inline-flex min-h-10 items-center rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover"
                         >
                           Lihat hasil
                         </Link>

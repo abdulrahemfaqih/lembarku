@@ -59,7 +59,7 @@ export default async function HasilPage({
 
         <Link
           href={`/review/${attempt.id}`}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] bg-primary px-4 text-sm font-semibold text-white shadow-[var(--shadow-control)] transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-[12px] bg-primary px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-primary-hover active:translate-y-px"
         >
           <span>{summary.isProvisional ? "Lanjutkan review" : "Ubah review"}</span>
           <IconArrowRight className="h-4 w-4" />
@@ -67,7 +67,7 @@ export default async function HasilPage({
       </div>
 
       {/* Panel biru tua dengan skor besar */}
-      <section className="rounded-2xl bg-navy p-6 text-white shadow-[var(--shadow-card)] sm:p-8">
+      <section className="rounded-2xl bg-navy p-6 text-white sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
           <span
             className={`inline-flex items-center rounded-[10px] px-2.5 py-1 ${CATEGORY_BADGE_ON_NAVY[pkg.category]}`}
@@ -122,7 +122,7 @@ export default async function HasilPage({
         </div>
 
         {summary.isProvisional ? (
-          <p className="mt-5 rounded-[10px] bg-white/10 px-4 py-2.5 text-sm text-white/90">
+          <p className="mt-5 rounded-[12px] bg-white/10 px-4 py-2.5 text-sm text-white/90">
             Masih ada{" "}
             <strong className="font-bold text-doubt tabular-nums">
               {summary.unreviewedCount}
@@ -133,7 +133,7 @@ export default async function HasilPage({
       </section>
 
       {/* Bar proporsi benar, salah, kosong, belum diperiksa */}
-      <section className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-surface p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-bold text-navy">Proporsi jawaban</h2>
           <span className="text-xs font-semibold text-muted tabular-nums">
@@ -244,7 +244,7 @@ export default async function HasilPage({
       </section>
 
       {/* Daftar nomor salah atau poin di bawah 5 */}
-      <section className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+      <section className="rounded-2xl bg-surface p-6">
         <h2 className="text-base font-bold text-navy">
           {isTkp ? "Daftar nomor dengan poin di bawah 5" : "Daftar nomor salah"}
         </h2>
@@ -262,7 +262,7 @@ export default async function HasilPage({
                 <li key={item.questionNumber}>
                   <Link
                     href={`/review/${attempt.id}?q=${item.questionNumber}`}
-                    className="flex items-center justify-between rounded-[10px] border border-border bg-background px-3.5 py-3 text-sm transition-colors duration-150 hover:border-primary hover:bg-primary-soft"
+                    className="flex items-center justify-between rounded-[12px] bg-background px-3.5 py-3 text-sm transition-colors duration-150 hover:bg-primary-soft"
                   >
                     <span className="font-bold text-navy tabular-nums">
                       Nomor {item.questionNumber}
@@ -271,7 +271,7 @@ export default async function HasilPage({
                       <span className="font-medium text-muted">
                         Jawab: {item.choice ?? "Kosong"}
                       </span>
-                      <span className="rounded-[10px] bg-wrong px-2 py-0.5 font-bold text-white">
+                      <span className="rounded-[8px] bg-wrong px-2 py-0.5 font-bold text-white">
                         {item.points ?? 0}p
                       </span>
                     </span>
@@ -292,17 +292,17 @@ export default async function HasilPage({
               <li key={item.questionNumber}>
                 <Link
                   href={`/review/${attempt.id}?q=${item.questionNumber}`}
-                  className="flex items-center justify-between rounded-[10px] border border-border bg-background px-3.5 py-3 text-sm transition-colors duration-150 hover:border-wrong hover:bg-wrong-tint"
+                  className="flex items-center justify-between rounded-[12px] bg-background px-3.5 py-3 text-sm transition-colors duration-150 hover:bg-[#FDECEB]"
                 >
                   <span className="font-bold text-navy tabular-nums">
                     Nomor {item.questionNumber}
                   </span>
                   <span className="flex items-center gap-2 text-xs tabular-nums">
-                    <span className="rounded-[10px] bg-wrong px-2 py-0.5 font-bold text-white">
+                    <span className="rounded-[8px] bg-wrong px-2 py-0.5 font-bold text-white">
                       Saya: {item.choice ?? "-"}
                     </span>
                     {item.correctChoice ? (
-                      <span className="rounded-[10px] bg-correct px-2 py-0.5 font-bold text-white">
+                      <span className="rounded-[8px] bg-correct px-2 py-0.5 font-bold text-white">
                         Benar: {item.correctChoice}
                       </span>
                     ) : null}
