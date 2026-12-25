@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f4f7fd;
+  --color-surface: #ffffff;
+  --color-border: #dce5f5;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-navy: #0b1f4d;
+  --color-primary-soft: #e6eeff;
+  --color-foreground: #111a2e;
+  --color-muted: #526079;
+  --color-doubt: #ffd84d;
+  --color-correct: #15803d;
+  --color-wrong: #c2362f;
+
+  /* Alias kompatibilitas untuk halaman tahap berikutnya */
+  --color-accent: #1d4ed8;
+  --color-accent-tint: #e6eeff;
+  --color-wrong-strong: #c2362f;
+  --color-wrong-tint: #fdeceb;
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(11, 31, 77, 0.05);
+  --shadow-control: 0 1px 2px rgba(11, 31, 77, 0.06);
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
